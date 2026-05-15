@@ -1,0 +1,24 @@
+﻿{
+  "name": "dowerglen-portal-server",
+  "version": "1.0.0",
+  "description": "Express API for the Dowerglen Student Portal using JSON file storage.",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "keywords": ["dowerglen", "student-portal", "express", "jwt"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.3",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

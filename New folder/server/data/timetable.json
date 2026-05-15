@@ -1,0 +1,47 @@
+[
+  {
+    "day": "Monday",
+    "periods": [
+      { "time": "08:00 - 08:50", "subject": "Mathematics", "room": "B12", "teacher": "Ms Naidoo" },
+      { "time": "08:55 - 09:45", "subject": "English", "room": "A04", "teacher": "Mr Jacobs" },
+      { "time": "10:05 - 10:55", "subject": "Life Sciences", "room": "Lab 2", "teacher": "Dr Mokoena" },
+      { "time": "11:00 - 11:50", "subject": "History", "room": "C08", "teacher": "Ms Pillay" }
+    ]
+  },
+  {
+    "day": "Tuesday",
+    "periods": [
+      { "time": "08:00 - 08:50", "subject": "Physical Sciences", "room": "Lab 1", "teacher": "Mr Dlamini" },
+      { "time": "08:55 - 09:45", "subject": "Afrikaans", "room": "A11", "teacher": "Ms Botha" },
+      { "time": "10:05 - 10:55", "subject": "Mathematics", "room": "B12", "teacher": "Ms Naidoo" },
+      { "time": "11:00 - 11:50", "subject": "Life Orientation", "room": "Hall", "teacher": "Mr Khumalo" }
+    ]
+  },
+  {
+    "day": "Wednesday",
+    "periods": [
+      { "time": "08:00 - 08:50", "subject": "English", "room": "A04", "teacher": "Mr Jacobs" },
+      { "time": "08:55 - 09:45", "subject": "Geography", "room": "C03", "teacher": "Ms Nkosi" },
+      { "time": "10:05 - 10:55", "subject": "Mathematics", "room": "B12", "teacher": "Ms Naidoo" },
+      { "time": "11:00 - 11:50", "subject": "Computer Applications", "room": "IT Lab", "teacher": "Mr Smith" }
+    ]
+  },
+  {
+    "day": "Thursday",
+    "periods": [
+      { "time": "08:00 - 08:50", "subject": "Life Sciences", "room": "Lab 2", "teacher": "Dr Mokoena" },
+      { "time": "08:55 - 09:45", "subject": "Physical Sciences", "room": "Lab 1", "teacher": "Mr Dlamini" },
+      { "time": "10:05 - 10:55", "subject": "English", "room": "A04", "teacher": "Mr Jacobs" },
+      { "time": "11:00 - 11:50", "subject": "Accounting", "room": "B02", "teacher": "Ms Govender" }
+    ]
+  },
+  {
+    "day": "Friday",
+    "periods": [
+      { "time": "08:00 - 08:50", "subject": "Assembly", "room": "Hall", "teacher": "Leadership Team" },
+      { "time": "08:55 - 09:45", "subject": "Mathematics", "room": "B12", "teacher": "Ms Naidoo" },
+      { "time": "10:05 - 10:55", "subject": "English", "room": "A04", "teacher": "Mr Jacobs" },
+      { "time": "11:00 - 11:50", "subject": "Sport & Culture", "room": "Fields", "teacher": "Coaches" }
+    ]
+  }
+]

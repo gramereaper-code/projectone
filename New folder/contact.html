@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3d">
+<meta name="description" content="Contact Dowerglen High School — phone, email, map, office hours, and enquiry form. Edenvale, Gauteng.">
+<title>Contact | Dowerglen High</title>
+<link rel="icon" type="image/png" href="globe-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="subpages-extra.css">
+<style>
+  :root {
+    --navy: #0a1f3d; --navy-mid: #132a4a; --navy-deep: #051326; --red: #b91c1c; --red-bright: #dc2626; --red-soft: #fecaca; --red-pale: #fef2f2;
+    --blue-accent: #1d4ed8; --cream: #f4f7fb; --white: #ffffff; --slate: #475569; --slate-light: #64748b; --border: #e2e8f0;
+    --shadow-sm: 0 2px 12px rgba(10,31,61,0.08); --shadow-md: 0 8px 32px rgba(10,31,61,0.12); --shadow-lg: 0 20px 60px rgba(10,31,61,0.16);
+    --radius: 6px; --radius-lg: 14px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--navy);overflow-x:hidden}
+  h1,h2,h3,h4{font-family:'Source Serif 4',Georgia,serif}
+  img{max-width:100%;display:block}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,35,64,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(220,38,38,0.25);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;transition:all .3s}
+  .nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .nav-crest-img{width:52px;height:52px;object-fit:contain;border-radius:50%;background:var(--white);padding:3px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+  .nav-text-main{font-family:'Source Serif 4',Georgia,serif;color:var(--white);font-size:16px;font-weight:600}
+  .nav-text-sub{font-size:10px;color:var(--red-soft);letter-spacing:2px;text-transform:uppercase}
+  .nav-links{display:flex;list-style:none;gap:28px;align-items:center}
+  .nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:13.5px;font-weight:500;position:relative;transition:color .2s}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+  .nav-links a:hover{color:var(--red-bright)} .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-links a.active{color:var(--red-bright)} .nav-links a.active::after{transform:scaleX(1)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px}
+  .mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:var(--navy);z-index:99;flex-direction:column;padding:32px 5%;gap:20px;overflow-y:auto}
+  .mobile-nav.open{display:flex}
+  .mobile-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:18px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mobile-nav a:last-child{border-bottom:none}
+  .page-hero{min-height:48vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,rgba(5,19,38,.94) 0%,rgba(10,31,61,.82) 50%,rgba(185,28,28,.38) 100%),url('./Dowerglen High School – Knowledge Enlightens_files/dowerglen-choir.jpg') center/cover no-repeat}
+  .page-hero-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 80%,rgba(220,38,38,.12) 0%,transparent 45%),radial-gradient(circle at 80% 20%,rgba(29,78,216,.1) 0%,transparent 40%)}
+  .page-hero-content{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:100px 5% 48px;width:100%}
+  .page-breadcrumb{display:flex;gap:8px;margin-bottom:18px;font-size:12px;color:rgba(255,255,255,.5)}
+  .page-breadcrumb a{color:rgba(255,255,255,.5);text-decoration:none}.page-breadcrumb a:hover{color:var(--red-bright)}
+  .page-breadcrumb span{color:var(--red-bright)}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(220,38,38,.12);border:1px solid rgba(248,113,113,.45);color:#fecaca;font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:18px}
+  .hero-tag::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%}
+  .page-hero-title{font-size:clamp(2rem,4vw,3.2rem);color:var(--white);line-height:1.12;font-weight:700;max-width:680px;margin-bottom:14px}
+  .page-hero-title em{color:var(--red-bright);font-style:italic}
+  .page-hero-desc{font-size:16px;color:rgba(255,255,255,.75);max-width:520px;line-height:1.65;font-weight:300}
+  section{padding:96px 5%}
+  .section-inner{max-width:1280px;margin:0 auto}
+  .section-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .section-tag::before{content:'';width:28px;height:2px;background:var(--red)}
+  .section-title{font-size:clamp(2rem,3.5vw,3rem);font-weight:700;color:var(--navy);margin-bottom:14px;line-height:1.15}
+  .section-title em{color:var(--red);font-style:italic}
+  .section-subtitle{font-size:17px;color:var(--slate);max-width:560px;line-height:1.7;font-weight:300}
+  .section-header{margin-bottom:48px}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+  .reveal.visible{opacity:1;transform:none}
+  footer{background:#091929;color:rgba(255,255,255,.5);padding:56px 5% 32px}
+  .footer-inner{max-width:1280px;margin:0 auto}
+  .footer-brand-row{display:flex;gap:18px;align-items:flex-start;max-width:340px}
+  .footer-logo{width:56px;height:auto;opacity:.95}
+  .footer-brand-name{font-family:'Source Serif 4',serif;font-size:1.3rem;color:var(--white);margin-bottom:8px}
+  .footer-motto{font-size:12px;color:var(--red-bright);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;font-style:italic}
+  .footer-tagline{font-size:14px;line-height:1.7;max-width:280px}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:32px}
+  .footer-col-title{font-weight:600;font-size:11px;color:var(--white);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:14px;transition:color .2s}
+  .footer-links a:hover{color:var(--red-bright)}
+  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+  .footer-bottom a{color:var(--red-bright);text-decoration:none}
+  @media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}section{padding:64px 5%}.footer-top{grid-template-columns:1fr}}
+  @media(max-width:1024px){.footer-top{grid-template-columns:1fr 1fr}}
+</style>
+<style id="school-icon-system">
+  .school-icon {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    color: #b91c1c;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+  }
+  .school-icon--small { width: 20px; height: 20px; stroke-width: 1.9; }
+  .school-icon--tiny { width: 18px; height: 18px; stroke-width: 2.2; }
+  .why-icon,
+  .life-icon,
+  .facility-icon,
+  .parent-card-icon,
+  .contact-icon,
+  .subject-card-icon,
+  .activity-visual,
+  .timeline-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .facility-card .school-icon,
+  .activity-visual .school-icon {
+    color: #f87171;
+    opacity: 0.9;
+  }
+  .doc-chip span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    color: #b91c1c;
+  }
+  .doc-chip .school-icon { color: #b91c1c; }
+  .phase-label .school-icon,
+  .social-btn .school-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    color: currentColor;
+  }
+  .faq-arrow .school-icon {
+    color: #b91c1c;
+  }
+  .timeline-dot .school-icon {
+    width: 18px;
+    height: 18px;
+    color: #b91c1c;
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar" style="box-shadow:none;">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-crest"><img class="nav-crest-img" src="./Dowerglen High School – Knowledge Enlightens_files/dowerglen-crest.png" width="52" height="52" alt=""></span>
+    <div><div class="nav-text-main">Dowerglen High School</div><div class="nav-text-sub">Knowledge Enlightens</div></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="academics.html">Academics</a></li>
+    <li><a href="sport-culture.html">Sport &amp; Culture</a></li>
+    <li><a href="admissions.html">Admissions</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+    <li><a href="http://localhost:5173">Student Portal</a></li>
+  </ul>
+  <div class="nav-end">
+    <button type="button" class="nav-search-btn" id="navSearchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="rgba(255,255,255,0.92)" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="rgba(255,255,255,0.92)" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="academics.html" onclick="closeMenu()">Academics</a>
+  <a href="sport-culture.html" onclick="closeMenu()">Sport &amp; Culture</a>
+  <a href="admissions.html" onclick="closeMenu()">Admissions</a>
+  <a href="contact.html" onclick="closeMenu()">Contact</a>
+  <a href="http://localhost:5173" onclick="closeMenu()">Student Portal</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="page-breadcrumb"><a href="index.html">Home</a> / <span>Contact</span></div>
+    <div class="hero-tag">We are here to help</div>
+    <h1 class="page-hero-title">Get in <em>Touch</em></h1>
+    <p class="page-hero-desc">Visit us in Edenvale, call the front office, or send a structured enquiry — we respond to admissions, fees, and general questions as quickly as the school day allows.</p>
+  </div>
+</section>
+
+<section id="contact-page">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-header">
+          <div class="section-tag reveal">Visit &amp; call</div>
+          <h2 class="section-title reveal">Front office <em>details</em></h2>
+          <p class="section-subtitle reveal">Corner of First Avenue &amp; Hendrik Potgieter Street, Dunvegan, Edenvale 1610, Gauteng, South Africa.</p>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item reveal">
+            <div class="contact-icon" aria-hidden="true"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.5 10 8 8.4 9.6c1.3 2.5 3.5 4.7 6 6L16 14l3.5 2.5-1.5 3c-6.8-.4-13.1-6.7-13.5-13.5l3-1.5Z"/></svg></div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value"><a href="tel:+27116098227" style="color:inherit;text-decoration:none;">+27 11 609 8227</a></div>
+              <div class="contact-item-sub">Best during office hours below</div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon" aria-hidden="true"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4V6Z"/><path d="m4 7 8 6 8-6"/></svg></div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:office@dowerglenhigh.co.za" style="color:var(--blue-accent);text-decoration:none;font-weight:600;">office@dowerglenhigh.co.za</a></div>
+              <div class="contact-item-sub">Confirm this address with reception if your correspondence bounces — some years use a departmental mailbox.</div>
+            </div>
+          </div>
+          <div class="contact-item reveal">
+            <div class="contact-icon" aria-hidden="true"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.1 6-10a6 6 0 0 0-12 0c0 4.9 6 10 6 10Z"/><circle cx="12" cy="11" r="2"/></svg></div>
+            <div>
+              <div class="contact-item-label">Address</div>
+              <div class="contact-item-value">Dowerglen High School</div>
+              <div class="contact-item-sub">Cnr First Ave &amp; Hendrik Potgieter St · Dunvegan · Edenvale 1610</div>
+            </div>
+          </div>
+        </div>
+        <div class="office-hours reveal">
+          <h3>Office hours</h3>
+          <p><strong>Monday – Friday:</strong> 07:45 – 15:45 (term time)<br><strong>Holiday desk:</strong> Limited cover — phone ahead before travelling.<br><strong>Enquiries:</strong> Admissions and fee questions may be routed to the deputy principal or finance office during peak season.</p>
+        </div>
+        <div class="map-wrap reveal" aria-label="Map of Edenvale showing school area">
+          <iframe title="OpenStreetMap — Dowerglen High School area, Edenvale" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=28.1200%2C-26.1580%2C28.1520%2C-26.1300&amp;layer=mapnik&amp;marker=-26.1440%2C28.1360"></iframe>
+        </div>
+        <p class="photo-credit reveal">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Marker is approximate — confirm the gate address before navigation.</p>
+        <div class="social-strip reveal">
+          <a class="social-btn social-fb" href="http://facebook.com/profile.php?id=100063476374175" target="_blank" rel="noopener">Facebook</a>
+          <a class="social-btn social-ig" href="http://www.instagram.com/dowerglenhigh/" target="_blank" rel="noopener">Instagram</a>
+          <a class="social-btn social-fb" href="http://dowerglenhigh.co.za/" target="_blank" rel="noopener" style="background:var(--navy);">Official site</a>
+        </div>
+      </div>
+      <div class="contact-form-card reveal" id="enquiryCard">
+        <h2 class="form-title">Send a message</h2>
+        <p class="form-subtitle">Fields marked with * are required. This form runs in your browser only — in production, connect it to your school email API or CRM.</p>
+        <div id="formBanner" class="form-banner" role="status"></div>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="cfName">Full name *</label>
+              <input class="form-input" id="cfName" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your name">
+              <div class="form-hint" id="hintName"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfEmail">Email *</label>
+              <input class="form-input" id="cfEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+              <div class="form-hint" id="hintEmail"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="cfPhone">Phone</label>
+              <input class="form-input" id="cfPhone" name="phone" type="tel" autocomplete="tel" placeholder="+27 …">
+              <div class="form-hint" id="hintPhone"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfSubject">Subject *</label>
+              <input class="form-input" id="cfSubject" name="subject" type="text" required maxlength="160" placeholder="Admissions / visit / other">
+              <div class="form-hint" id="hintSubject"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfMsg">Message *</label>
+            <textarea class="form-input" id="cfMsg" name="message" required minlength="20" maxlength="4000" placeholder="How can we help?"></textarea>
+            <div class="form-hint" id="hintMsg"></div>
+          </div>
+          <button type="submit" class="form-submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="./Dowerglen High School – Knowledge Enlightens_files/dowerglen-crest.png" width="56" height="56" alt="" loading="lazy">
+          <div>
+            <div class="footer-brand-name">Dowerglen High School</div>
+            <div class="footer-motto">Knowledge Enlightens</div>
+            <p class="footer-tagline">A proudly South African public high school dedicated to academic excellence, character, and community — serving Edenvale since 1956.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="sport-culture.html">Sport &amp; Culture</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Information</div>
+        <ul class="footer-links">
+          <li><a href="admissions.html">How to Apply</a></li>
+          <li><a href="admissions.html#fees">School Fees</a></li>
+          <li><a href="admissions.html#faq">FAQs</a></li>
+          <li><a href="http://localhost:5173">Student Portal</a></li>
+          <li><a href="contact.html">Book a Visit</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="http://facebook.com/profile.php?id=100063476374175" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="http://www.instagram.com/dowerglenhigh/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="http://dowerglenhigh.co.za/" target="_blank" rel="noopener">Official Website</a></li>
+          <li><a href="https://www.gdeadmissions.gov.za/" target="_blank" rel="noopener">GDE Admissions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Dowerglen High School · Edenvale, Gauteng, South Africa</div>
+      <div>Part of the <a href="#">Ekurhuleni North Education District</a> · <a href="http://dowerglenhigh.co.za/" target="_blank" rel="noopener">dowerglenhigh.co.za</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('mobileNav').classList.toggle('open');}
+function closeMenu(){document.getElementById('mobileNav').classList.remove('open');}
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('navSearchBtn')?.addEventListener('click',()=>{const q=prompt('Search (demo):');if(q&&q.trim())window.open('https://www.google.com/search?q='+encodeURIComponent(q+' Dowerglen High School Edenvale'),'_blank','noopener');});
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');n.style.boxShadow=window.scrollY>60?'0 4px 24px rgba(0,0,0,.25)':'none';});
+
+const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe=/^[\d\s+().-]{10,}$/;
+function setFieldState(input,ok,msg,hintEl){input.classList.toggle('valid',ok);input.classList.toggle('invalid',!ok&&msg);hintEl.textContent=msg||'';}
+document.querySelectorAll('#contactForm .form-input').forEach(inp=>{
+  inp.addEventListener('blur',()=>validateField(inp,false));
+  inp.addEventListener('input',()=>{if(inp.classList.contains('invalid'))validateField(inp,false);});
+});
+function validateField(inp,strict){
+  const id=inp.id; let ok=true,msg='';
+  if(id==='cfName'){ok=inp.value.trim().length>=2;msg=ok?'':(strict||inp.value?'Enter your full name.':'');}
+  if(id==='cfEmail'){ok=emailRe.test(inp.value.trim());msg=ok?'':(strict||inp.value?'Valid email required.':'');}
+  if(id==='cfPhone'){const v=inp.value.trim();ok=!v||phoneRe.test(v);msg=ok?'':(strict||v?'Enter a valid phone number.':'');}
+  if(id==='cfSubject'){ok=inp.value.trim().length>=3;msg=ok?'':(strict||inp.value?'Add a short subject.':'');}
+  if(id==='cfMsg'){ok=inp.value.trim().length>=20;msg=ok?'':(strict||inp.value?'Please write at least 20 characters.':'');}
+  const hint=document.getElementById({cfName:'hintName',cfEmail:'hintEmail',cfPhone:'hintPhone',cfSubject:'hintSubject',cfMsg:'hintMsg'}[id]);
+  if(hint)setFieldState(inp,ok,msg,hint);
+  return ok;
+}
+function validateAll(){
+  const ids=['cfName','cfEmail','cfPhone','cfSubject','cfMsg'];let all=true;
+  ids.forEach(i=>{const el=document.getElementById(i);if(!validateField(el,true))all=false;});
+  return all;
+}
+document.getElementById('contactForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  const banner=document.getElementById('formBanner');
+  banner.className='form-banner';
+  if(!validateAll()){banner.textContent='Please fix the highlighted fields.';banner.classList.add('show','error');document.querySelector('#contactForm .form-input.invalid')?.focus();return;}
+  banner.textContent='Thank you — your message is ready to send. (Demo: no server configured.)';
+  banner.classList.add('show','success');
+  this.reset();
+  document.querySelectorAll('#contactForm .form-input').forEach(i=>{i.classList.remove('valid','invalid');});
+  ['hintName','hintEmail','hintPhone','hintSubject','hintMsg'].forEach(h=>{const el=document.getElementById(h);if(el)el.textContent='';});
+  document.getElementById('enquiryCard').scrollIntoView({behavior:'smooth',block:'start'});
+});
+</script>
+</body>
+</html>

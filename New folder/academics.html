@@ -1,0 +1,921 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3d">
+<meta name="description" content="Academics at Dowerglen High School — CAPS curriculum, 92.5% matric pass rate, specialist facilities, and dedicated educators in Edenvale, Gauteng.">
+<title>Academics | Dowerglen High</title>
+<link rel="icon" type="image/png" href="google-g-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="subpages-extra.css">
+<style>
+  :root {
+    --navy: #0a1f3d;
+    --navy-mid: #132a4a;
+    --navy-deep: #051326;
+    --red: #b91c1c;
+    --red-bright: #dc2626;
+    --red-soft: #fecaca;
+    --red-pale: #fef2f2;
+    --blue-accent: #1d4ed8;
+    --blue-soft: #dbeafe;
+    --cream: #f4f7fb;
+    --white: #ffffff;
+    --slate: #475569;
+    --slate-light: #64748b;
+    --border: #e2e8f0;
+    --shadow-sm: 0 2px 12px rgba(10,31,61,0.08);
+    --shadow-md: 0 8px 32px rgba(10,31,61,0.12);
+    --shadow-lg: 0 20px 60px rgba(10,31,61,0.16);
+    --radius: 6px;
+    --radius-lg: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+  h1, h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; }
+  img { max-width: 100%; display: block; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,35,64,0.96); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(220,38,38,0.25);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px; transition: all 0.3s ease;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .nav-crest-img { width: 52px; height: 52px; object-fit: contain; display: block; border-radius: 50%; background: var(--white); padding: 3px; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.35)); }
+  .nav-text-main { font-family: 'Source Serif 4', Georgia, serif; color: var(--white); font-size: 16px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.2; }
+  .nav-text-sub { font-size: 10px; color: var(--red-soft); letter-spacing: 2px; text-transform: uppercase; font-weight: 400; }
+  .nav-links { display: flex; list-style: none; gap: 28px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 13.5px; font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px; background: var(--red); transform: scaleX(0); transition: transform 0.25s ease; }
+  .nav-links a:hover { color: var(--red-bright); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a.active { color: var(--red-bright); }
+  .nav-links a.active::after { transform: scaleX(1); }
+  .nav-cta { background: var(--red) !important; color: var(--white) !important; padding: 8px 20px; border-radius: var(--radius); font-weight: 600 !important; font-size: 13px !important; transition: background 0.2s, transform 0.15s !important; }
+  .nav-cta:hover { background: var(--red-bright) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+  .mobile-nav { display: none; position: fixed; top: 72px; left: 0; right: 0; bottom: 0; background: var(--navy); z-index: 99; flex-direction: column; padding: 32px 5%; gap: 20px; overflow-y: auto; }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 18px; font-weight: 500; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .mobile-nav a:last-child { border-bottom: none; }
+
+  .page-hero {
+    min-height: 62vh; position: relative; display: flex; align-items: center; overflow: hidden;
+    background: linear-gradient(135deg, rgba(5,19,38,0.94) 0%, rgba(10,31,61,0.80) 55%, rgba(185,28,28,0.42) 100%),
+      url('Dowerglen High School – Knowledge Enlightens_files/dowerglen-school.jpg') center/cover no-repeat;
+  }
+  .page-hero-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 15% 85%, rgba(220,38,38,0.12) 0%, transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(29,78,216,0.10) 0%, transparent 40%);
+  }
+  .page-hero-content { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 5%; padding-top: 100px; padding-bottom: 60px; width: 100%; }
+  .page-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 12px; color: rgba(255,255,255,0.5); }
+  .page-breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .page-breadcrumb a:hover { color: var(--red-bright); }
+  .page-breadcrumb span { color: var(--red-bright); }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(220,38,38,0.12); border: 1px solid rgba(248,113,113,0.45); color: #fecaca; font-size: 12px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--red); border-radius: 50%; }
+  .page-hero-title { font-size: clamp(2.2rem, 4.5vw, 3.8rem); color: var(--white); line-height: 1.1; font-weight: 700; max-width: 700px; margin-bottom: 16px; }
+  .page-hero-title em { color: var(--red-bright); font-style: italic; }
+  .page-hero-desc { font-size: 17px; color: rgba(255,255,255,0.75); max-width: 560px; line-height: 1.65; font-weight: 300; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--red); color: var(--white); padding: 15px 32px; border-radius: var(--radius); font-weight: 600; font-size: 15px; text-decoration: none; letter-spacing: 0.3px; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--red); }
+  .btn-primary:hover { background: var(--red-bright); border-color: var(--red-bright); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(220,38,38,0.35); }
+  .btn-outline { background: transparent; color: var(--white); padding: 15px 32px; border-radius: var(--radius); font-weight: 500; font-size: 15px; text-decoration: none; border: 2px solid rgba(255,255,255,0.4); transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-outline:hover { border-color: var(--red); color: var(--red-bright); transform: translateY(-2px); }
+  .page-hero-stats { display: flex; gap: 0; margin-top: 48px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 28px; flex-wrap: wrap; }
+  .hero-stat { flex: 1; min-width: 120px; padding-right: 28px; border-right: 1px solid rgba(255,255,255,0.1); margin-right: 28px; }
+  .hero-stat:last-child { border-right: none; margin-right: 0; }
+  .hero-stat-num { font-family: 'Source Serif 4', serif; font-size: 2.4rem; color: var(--red-bright); font-weight: 700; line-height: 1; margin-bottom: 6px; }
+  .hero-stat-label { font-size: 11px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; }
+
+  /* SECTION SHARED */
+  section { padding: 96px 5%; }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .section-tag::before { content: ''; width: 28px; height: 2px; background: var(--red); flex-shrink: 0; }
+  .section-title { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+  .section-title em { color: var(--red); font-style: italic; }
+  .section-subtitle { font-size: 17px; color: var(--slate); max-width: 600px; line-height: 1.7; font-weight: 300; }
+  .section-header { margin-bottom: 64px; }
+
+  /* STATS STRIP */
+  #stats-strip { background: var(--navy); padding: 56px 5%; }
+  .stats-strip-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stat-item { text-align: center; padding: 24px; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Source Serif 4', serif; font-size: 2.8rem; color: var(--red-bright); font-weight: 700; line-height: 1; margin-bottom: 8px; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; }
+
+  /* CURRICULUM */
+  #curriculum { background: var(--white); position: relative; }
+  #curriculum::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--navy) 0%, var(--red) 50%, var(--navy) 100%); }
+  .curriculum-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+  .phase-block { margin-bottom: 48px; }
+  .phase-label { display: inline-flex; align-items: center; gap: 10px; background: var(--navy); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+  .phase-title { font-family: 'Source Serif 4', serif; font-size: 1.6rem; color: var(--navy); margin-bottom: 10px; }
+  .phase-grades { font-size: 13px; color: var(--red); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .phase-desc { font-size: 15px; color: var(--slate); line-height: 1.75; margin-bottom: 24px; }
+  .subject-stream { margin-bottom: 28px; }
+  .stream-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .stream-dot { width: 8px; height: 8px; background: var(--red); border-radius: 50%; flex-shrink: 0; }
+  .stream-name { font-weight: 600; font-size: 13px; color: var(--navy); text-transform: uppercase; letter-spacing: 1px; }
+  .subject-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-left: 20px; }
+  .chip { background: var(--red-pale); color: var(--navy); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid var(--border); transition: all 0.2s; }
+  .chip:hover { background: var(--red); color: var(--white); border-color: var(--red); cursor: default; }
+  .matric-card { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); border-radius: var(--radius-lg); padding: 48px; color: var(--white); position: sticky; top: 100px; }
+  .matric-title { font-family: 'Source Serif 4', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 8px; }
+  .matric-subtitle { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 36px; }
+  .matric-bars { display: flex; flex-direction: column; gap: 20px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 8px; font-weight: 500; }
+  .bar-track { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--blue-accent)); border-radius: 4px; width: 0; transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+  .matric-note { margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; font-style: italic; }
+  .matric-highlight { display: flex; align-items: center; gap: 16px; background: rgba(220,38,38,0.12); border: 1px solid rgba(220,38,38,0.25); border-radius: var(--radius); padding: 20px; margin-bottom: 28px; }
+  .matric-highlight-num { font-family: 'Source Serif 4', serif; font-size: 2.4rem; color: var(--red-bright); font-weight: 700; line-height: 1; flex-shrink: 0; }
+  .matric-highlight-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .matric-highlight-text strong { color: var(--white); display: block; font-size: 15px; margin-bottom: 4px; }
+
+  /* FACILITIES */
+  #facilities-acad { background: var(--navy); }
+  #facilities-acad .section-tag { color: var(--red-bright); }
+  #facilities-acad .section-title { color: var(--white); }
+  #facilities-acad .section-title em { color: var(--red-bright); }
+  #facilities-acad .section-subtitle { color: rgba(255,255,255,0.6); }
+  .facilities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .facility-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 32px 24px; text-align: center; transition: all 0.3s; }
+  .facility-card:hover { background: rgba(220,38,38,0.1); border-color: rgba(220,38,38,0.3); transform: translateY(-4px); }
+  .facility-icon { font-size: 40px; margin-bottom: 16px; }
+  .facility-name { font-family: 'Source Serif 4', serif; font-size: 1rem; color: var(--white); margin-bottom: 8px; }
+  .facility-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* TEACHING */
+  #teaching { background: var(--cream); }
+  .teaching-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
+  .teaching-image { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); height: 460px; background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid)); display: flex; align-items: center; justify-content: center; font-size: 80px; }
+  .teaching-image img { width: 100%; height: 100%; object-fit: cover; }
+  .value-list { display: flex; flex-direction: column; gap: 24px; margin-top: 36px; }
+  .value-item { display: flex; gap: 18px; padding: 22px; border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--border); transition: all 0.25s; }
+  .value-item:hover { border-color: var(--red); background: var(--red-pale); transform: translateX(6px); }
+  .value-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .value-title { font-weight: 600; font-size: 15px; color: var(--navy); margin-bottom: 5px; }
+  .value-text { font-size: 14px; color: var(--slate); line-height: 1.6; }
+
+  /* SUBJECT CARDS */
+  #subjects { background: var(--white); }
+  .subjects-tabs { display: flex; gap: 0; margin-bottom: 48px; border-bottom: 2px solid var(--border); }
+  .tab-btn { padding: 14px 24px; font-size: 13px; font-weight: 600; color: var(--slate); cursor: pointer; border: none; background: none; font-family: 'Montserrat', sans-serif; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px; }
+  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
+  .tab-btn:hover { color: var(--navy); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .subjects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .subject-card { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; transition: all 0.25s; position: relative; overflow: hidden; }
+  .subject-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .subject-card:hover { border-color: var(--red); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+  .subject-card:hover::before { transform: scaleX(1); }
+  .subject-card-icon { font-size: 32px; margin-bottom: 14px; }
+  .subject-card-name { font-family: 'Source Serif 4', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 8px; }
+  .subject-card-type { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+  .subject-card-desc { font-size: 13.5px; color: var(--slate); line-height: 1.6; }
+
+  /* CTA BANNER */
+  .cta-banner { background: linear-gradient(135deg, var(--navy) 0%, #1a3f6b 100%); position: relative; overflow: hidden; }
+  .cta-banner::before { content: ''; position: absolute; top: -200px; right: -200px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(220,38,38,0.09) 0%, transparent 70%); border-radius: 50%; }
+  .cta-banner .section-tag { color: var(--red-bright); }
+  .cta-banner .section-title { color: var(--white); }
+  .cta-banner .section-subtitle { color: rgba(255,255,255,0.65); }
+  .cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 48px; flex-wrap: wrap; }
+  .cta-actions { display: flex; gap: 16px; flex-shrink: 0; flex-wrap: wrap; }
+
+  /* REVEAL */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* FOOTER */
+  footer { background: #091929; color: rgba(255,255,255,0.5); padding: 56px 5% 32px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-brand-row { display: flex; gap: 18px; align-items: flex-start; max-width: 340px; }
+  .footer-logo { width: 56px; height: auto; flex-shrink: 0; object-fit: contain; opacity: 0.95; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2)); }
+  .footer-brand-name { font-family: 'Source Serif 4', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 8px; }
+  .footer-motto { font-size: 12px; color: var(--red-bright); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; font-style: italic; }
+  .footer-tagline { font-size: 14px; line-height: 1.7; max-width: 280px; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 32px; }
+  .footer-col-title { font-weight: 600; font-size: 11px; color: var(--white); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--red-bright); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 13px; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom a { color: var(--red-bright); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .curriculum-layout, .teaching-grid { grid-template-columns: 1fr; gap: 48px; }
+    .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+    .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-strip-inner { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .cta-inner { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 64px 5%; }
+    #stats-strip { padding: 40px 5%; }
+    .subjects-grid { grid-template-columns: 1fr; }
+    .facilities-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .matric-card { padding: 32px 24px; }
+    .subjects-tabs { overflow-x: auto; }
+    .tab-btn { white-space: nowrap; }
+  }
+  @media (max-width: 480px) {
+    .facilities-grid { grid-template-columns: 1fr; }
+    .stats-strip-inner { grid-template-columns: 1fr 1fr; }
+    .hero-actions { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+  }
+</style>
+<style id="school-icon-system">
+  .school-icon {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    color: #b91c1c;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+  }
+  .school-icon--small { width: 20px; height: 20px; stroke-width: 1.9; }
+  .school-icon--tiny { width: 18px; height: 18px; stroke-width: 2.2; }
+  .why-icon,
+  .life-icon,
+  .facility-icon,
+  .parent-card-icon,
+  .contact-icon,
+  .subject-card-icon,
+  .activity-visual,
+  .timeline-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .facility-card .school-icon,
+  .activity-visual .school-icon {
+    color: #f87171;
+    opacity: 0.9;
+  }
+  .doc-chip span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    color: #b91c1c;
+  }
+  .doc-chip .school-icon { color: #b91c1c; }
+  .phase-label .school-icon,
+  .social-btn .school-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    color: currentColor;
+  }
+  .faq-arrow .school-icon {
+    color: #b91c1c;
+  }
+  .timeline-dot .school-icon {
+    width: 18px;
+    height: 18px;
+    color: #b91c1c;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar" style="box-shadow:none;">
+  <a class="nav-brand" href="index.html">
+    <span class="nav-crest">
+      <img class="nav-crest-img" src="./Dowerglen High School – Knowledge Enlightens_files/dowerglen-crest.png" width="52" height="52" alt="Dowerglen High School crest">
+    </span>
+    <div>
+      <div class="nav-text-main">Dowerglen High School</div>
+      <div class="nav-text-sub">Knowledge Enlightens</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="academics.html" class="active">Academics</a></li>
+    <li><a href="sport-culture.html">Sport &amp; Culture</a></li>
+    <li><a href="admissions.html">Admissions</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="http://localhost:5173">Student Portal</a></li>
+  </ul>
+  <div class="nav-end">
+    <button type="button" class="nav-search-btn" id="navSearchBtn" aria-label="Search" title="Search (demo)">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="rgba(255,255,255,0.92)" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="rgba(255,255,255,0.92)" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="closeMenu()">Home</a>
+  <a href="academics.html" onclick="closeMenu()">Academics</a>
+  <a href="sport-culture.html" onclick="closeMenu()">Sport &amp; Culture</a>
+  <a href="admissions.html" onclick="closeMenu()">Admissions</a>
+  <a href="contact.html" onclick="closeMenu()">Contact</a>
+  <a href="http://localhost:5173" onclick="closeMenu()">Student Portal</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="page-breadcrumb">
+      <a href="index.html">Home</a> / <span>Academics</span>
+    </div>
+    <div class="hero-tag">CAPS Curriculum · Edenvale, Gauteng</div>
+    <h1 class="page-hero-title">Academic <em>Excellence</em> at Every Level</h1>
+    <p class="page-hero-desc">From Grade 8 to Grade 12, Dowerglen High School delivers a rigorous, enriching education that prepares learners for university, careers, and life.</p>
+    <div class="hero-actions">
+      <a href="admissions.html" class="btn-primary">Apply Now →</a>
+      <a href="contact.html" class="btn-outline">Book a Visit</a>
+    </div>
+    <div class="page-hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">92.5%</div>
+        <div class="hero-stat-label">2024 Matric Pass Rate</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">800+</div>
+        <div class="hero-stat-label">Learners</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1:45</div>
+        <div class="hero-stat-label">Teacher Ratio</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">68+</div>
+        <div class="hero-stat-label">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div id="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num counter" data-target="92">0</div><span class="stat-num" style="color:var(--red-bright);">%</span>
+      <div class="stat-label">Average Pass Rate</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num counter" data-target="21">0</div><span class="stat-num" style="color:var(--red-bright);">+</span>
+      <div class="stat-label">Subjects Offered</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num counter" data-target="5">0</div><span class="stat-num" style="color:var(--red-bright);"></span>
+      <div class="stat-label">Specialist Labs &amp; Studios</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num counter" data-target="1956">0</div>
+      <div class="stat-label">Year Established</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="section-inner">
+    <div class="curriculum-layout">
+      <div>
+        <div class="section-header">
+          <div class="section-tag reveal">CAPS Curriculum</div>
+          <h2 class="section-title reveal">Two Phases, One <em>Vision</em></h2>
+          <p class="section-subtitle reveal">Dowerglen delivers the full National Curriculum Assessment Policy Statement (CAPS) across the GET and FET phases, ensuring every learner is equipped with knowledge, skills, and values.</p>
+        </div>
+
+        <div class="phase-block reveal">
+          <div class="phase-label"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18h14M7 15l2-7 3 4 3-4 2 7H7Z"/><path d="M12 5.5v2"/></svg> FET Phase</div>
+          <h3 class="phase-title">Further Education &amp; Training</h3>
+          <div class="phase-grades">Grades 10 – 12</div>
+          <p class="phase-desc">In the FET phase, learners choose subject streams that align with their tertiary ambitions. Three compulsory subjects form the core, supplemented by three electives from the available streams.</p>
+          <div class="subject-stream">
+            <div class="stream-header"><div class="stream-dot"></div><div class="stream-name">Compulsory (All Learners)</div></div>
+            <div class="subject-chips">
+              <span class="chip">English Home Language</span>
+              <span class="chip">Afrikaans First Additional</span>
+              <span class="chip">Life Orientation</span>
+            </div>
+          </div>
+          <div class="subject-stream" style="margin-top: 20px;">
+            <div class="stream-header"><div class="stream-dot"></div><div class="stream-name">Commercial Stream</div></div>
+            <div class="subject-chips">
+              <span class="chip">Mathematics / Math Literacy</span>
+              <span class="chip">Accounting</span>
+              <span class="chip">Business Studies</span>
+              <span class="chip">Economics</span>
+            </div>
+          </div>
+          <div class="subject-stream" style="margin-top: 20px;">
+            <div class="stream-header"><div class="stream-dot"></div><div class="stream-name">Sciences Stream</div></div>
+            <div class="subject-chips">
+              <span class="chip">Mathematics</span>
+              <span class="chip">Physical Sciences</span>
+              <span class="chip">Life Sciences</span>
+            </div>
+          </div>
+          <div class="subject-stream" style="margin-top: 20px;">
+            <div class="stream-header"><div class="stream-dot"></div><div class="stream-name">Creative &amp; Technical</div></div>
+            <div class="subject-chips">
+              <span class="chip">Visual Arts</span>
+              <span class="chip">Consumer Studies</span>
+              <span class="chip">Dramatic Arts</span>
+              <span class="chip">Computer Applications Technology</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MATRIC CARD -->
+      <div>
+        <div class="matric-card reveal">
+          <div class="matric-title">Matric Performance</div>
+          <div class="matric-subtitle">NSC Results — Dowerglen High School</div>
+          <div class="matric-highlight">
+            <div class="matric-highlight-num">92.5%</div>
+            <div class="matric-highlight-text">
+              <strong>2024 Matric Pass Rate</strong>
+              Consistent excellence above the provincial average
+            </div>
+          </div>
+          <div class="matric-bars">
+            <div class="bar-row">
+              <div class="bar-meta"><span>Overall Pass Rate 2024</span><span>92.5%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="92.5"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Bachelor's Pass (Degree)</span><span>68%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="68"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Diploma Pass</span><span>18%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="18"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Higher Certificate</span><span>6.5%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="6.5"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Mathematics Pass Rate</span><span>78%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="78"></div></div>
+            </div>
+          </div>
+          <div class="matric-note">* Statistics represent the 2024 NSC examination cohort. Pass rates and subject performance may vary per academic year. Confirm latest figures with the school's admin office.</div>
+        </div>
+
+        <div class="matric-card reveal" style="margin-top: 24px; padding: 32px 40px; position: static;">
+          <div class="matric-title" style="font-size: 1.2rem;">Why Our Results Stand Out</div>
+          <div class="matric-subtitle" style="margin-bottom: 24px;">The Dowerglen difference</div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px;">
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.55;">
+              <span style="color:var(--red);font-weight:700;flex-shrink:0;">✓</span> Dedicated subject teachers with domain expertise
+            </li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.55;">
+              <span style="color:var(--red);font-weight:700;flex-shrink:0;">✓</span> Regular past-paper practice and feedback cycles
+            </li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.55;">
+              <span style="color:var(--red);font-weight:700;flex-shrink:0;">✓</span> Strong parent-teacher communication
+            </li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.55;">
+              <span style="color:var(--red);font-weight:700;flex-shrink:0;">✓</span> Academic support and intervention programmes
+            </li>
+            <li style="display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.55;">
+              <span style="color:var(--red);font-weight:700;flex-shrink:0;">✓</span> Holistic development through sport, culture and academics
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECT EXPLORER -->
+<section id="subjects">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag reveal">Subject Offerings</div>
+      <h2 class="section-title reveal">Explore Our <em>Subjects</em></h2>
+      <p class="section-subtitle reveal">A rich selection of subjects across the sciences, humanities, commerce, and creative arts — giving every learner a pathway to their passion.</p>
+    </div>
+    <div class="subjects-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab(this, 'sciences')">Sciences</button>
+      <button class="tab-btn" onclick="switchTab(this, 'commerce')">Commerce</button>
+      <button class="tab-btn" onclick="switchTab(this, 'humanities')">Humanities</button>
+      <button class="tab-btn" onclick="switchTab(this, 'creative')">Creative &amp; Tech</button>
+    </div>
+
+    <div class="tab-content active" id="tab-sciences">
+      <div class="subjects-grid">
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M10 4v5.5l-4.4 7.8A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.7-2.7L14 9.5V4"/><path d="M8 15h8"/></svg></div>
+          <div class="subject-card-type">Natural Sciences</div>
+          <div class="subject-card-name">Physical Sciences</div>
+          <p class="subject-card-desc">Exploring physics and chemistry concepts that underpin engineering, medicine, and technology. Learners conduct practical experiments in our well-equipped science labs.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M10 4v5.5l-4.4 7.8A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.7-2.7L14 9.5V4"/><path d="M8 15h8"/></svg></div>
+          <div class="subject-card-type">Natural Sciences</div>
+          <div class="subject-card-name">Life Sciences</div>
+          <p class="subject-card-desc">The study of living organisms, ecosystems, and biological processes. An essential pathway for learners pursuing medicine, nursing, veterinary science, and biology.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5V6Z"/><path d="M8 4v4M16 4v4M5 10h14"/></svg></div>
+          <div class="subject-card-type">Core Mathematics</div>
+          <div class="subject-card-name">Mathematics</div>
+          <p class="subject-card-desc">Rigorous mathematical reasoning, algebra, calculus, and statistics. Required for engineering, actuarial science, computer science, and quantitative disciplines.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12v10H6V7Z"/><path d="M9 15h6M12 9v6M9 10.5c0-1 1.4-1.5 3-1.5s3 .5 3 1.5-1.4 1.5-3 1.5-3 .5-3 1.5"/></svg></div>
+          <div class="subject-card-type">Applied Mathematics</div>
+          <div class="subject-card-name">Mathematical Literacy</div>
+          <p class="subject-card-desc">Practical numeracy and financial mathematics for everyday life. Supports learners who pursue commerce, social sciences, and vocational pathways.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4V5Z"/><path d="M9 19h6M12 15v4"/></svg></div>
+          <div class="subject-card-type">Technology</div>
+          <div class="subject-card-name">Computer Applications Technology</div>
+          <p class="subject-card-desc">Practical digital skills including word processing, spreadsheets, presentations, and internet literacy — using our fully networked computer lab.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.1 2.2 3.1 4.8 3.1 8s-1 5.8-3.1 8M12 4C9.9 6.2 8.9 8.8 8.9 12s1 5.8 3.1 8"/></svg></div>
+          <div class="subject-card-type">Sciences (GET)</div>
+          <div class="subject-card-name">Natural Sciences (Gr 8–9)</div>
+          <p class="subject-card-desc">Foundation-level science covering chemistry, physics, and life sciences, equipping learners to make informed subject choices in the FET phase.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-commerce">
+      <div class="subjects-grid">
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon school-icon--small" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6V4Z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></div>
+          <div class="subject-card-type">Commerce</div>
+          <div class="subject-card-name">Accounting</div>
+          <p class="subject-card-desc">Financial statements, bookkeeping, corporate governance, and management accounting. The foundation for CA(SA), CFA, and financial management careers.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13.5 10.5 10l3.7 3.7c.7.7.7 1.8 0 2.5-.7.7-1.8.7-2.5 0l-1.1-1.1"/><path d="M4.5 12.5 8 9h3.5l1.2-1.2A3 3 0 0 1 17 8l2.5 2.5"/><path d="M6 16l2 2h4"/></svg></div>
+          <div class="subject-card-type">Commerce</div>
+          <div class="subject-card-name">Business Studies</div>
+          <p class="subject-card-desc">Entrepreneurship, management principles, marketing, and business operations. Prepares learners for commerce degrees and starting their own ventures.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5V6Z"/><path d="M8 4v4M16 4v4M5 10h14"/></svg></div>
+          <div class="subject-card-type">Commerce</div>
+          <div class="subject-card-name">Economics</div>
+          <p class="subject-card-desc">Macro and microeconomics, market systems, South African economic policy, and global trade. A critical thinking subject for future economists and policymakers.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 19V9l6-4 6 4v10"/><path d="M9 19v-6h6v6"/></svg></div>
+          <div class="subject-card-type">Commerce (GET)</div>
+          <div class="subject-card-name">Economic &amp; Management Sciences</div>
+          <p class="subject-card-desc">Grade 8–9 introduction to business, economics, and financial literacy — the gateway to the commercial stream in FET.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-humanities">
+      <div class="subjects-grid">
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-.7 5.3-.3 8 1.2 2.7-1.5 5.3-1.9 8-1.2v13.2c-2.7-.7-5.3-.3-8 1.2-2.7-1.5-5.3-1.9-8-1.2V5.5Z"/><path d="M12 6.7v13.2"/></svg></div>
+          <div class="subject-card-type">Languages</div>
+          <div class="subject-card-name">English Home Language</div>
+          <p class="subject-card-desc">Literature, language, oral communication, and creative writing. English HL develops confident communicators ready for higher education and professional life.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.1 2.2 3.1 4.8 3.1 8s-1 5.8-3.1 8M12 4C9.9 6.2 8.9 8.8 8.9 12s1 5.8 3.1 8"/></svg></div>
+          <div class="subject-card-type">Languages</div>
+          <div class="subject-card-name">Afrikaans First Additional Language</div>
+          <p class="subject-card-desc">Building multilingual competence and cultural awareness. Afrikaans FAL is taught with a strong focus on communication, reading, and contextual understanding.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.1 6-10a6 6 0 0 0-12 0c0 4.9 6 10 6 10Z"/><circle cx="12" cy="11" r="2"/></svg></div>
+          <div class="subject-card-type">Social Sciences</div>
+          <div class="subject-card-name">Geography</div>
+          <p class="subject-card-desc">Physical and human geography, climate change, GIS, and spatial planning. An interdisciplinary subject linking science, the environment, and society.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.4-2.7 7.8-7 9.3-4.3-1.5-7-4.9-7-9.3V6l7-2.5Z"/><path d="m9.2 12 2 2 4-4.5"/></svg></div>
+          <div class="subject-card-type">Social Sciences</div>
+          <div class="subject-card-name">History</div>
+          <p class="subject-card-desc">South African and world history, critical analysis of sources, and an understanding of how the past shapes the present — a powerful subject for law, journalism, and politics.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18c8.5.3 13-4.2 14-13-8.8 1-13.3 5.5-14 13Z"/><path d="M5 18 16 7"/></svg></div>
+          <div class="subject-card-type">Compulsory</div>
+          <div class="subject-card-name">Life Orientation</div>
+          <p class="subject-card-desc">Personal development, career guidance, citizenship, physical education, and health. Equips learners with life skills beyond the academic curriculum.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" id="tab-creative">
+      <div class="subjects-grid">
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 0 0 0 16h1.5a1.8 1.8 0 0 0 0-3.6h-.7a1.5 1.5 0 0 1 0-3h1.7A5.1 5.1 0 0 0 19.6 8.3C18.2 5.7 15.3 4 12 4Z"/><circle cx="8.5" cy="10" r=".7"/><circle cx="11" cy="8" r=".7"/><circle cx="14" cy="8.5" r=".7"/></svg></div>
+          <div class="subject-card-type">Creative Arts</div>
+          <div class="subject-card-name">Visual Arts</div>
+          <p class="subject-card-desc">Drawing, painting, sculpture, design, and art history — housed in our dedicated Visual Arts classroom. Pathways to architecture, graphic design, and fine arts.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M5 4v5c0 1.4.9 2.5 2 2.5S9 10.4 9 9V4M15 4v16M15 4c2.4 1.8 3.6 4.1 3.6 7H15"/></svg></div>
+          <div class="subject-card-type">Consumer Sciences</div>
+          <div class="subject-card-name">Consumer Studies</div>
+          <p class="subject-card-desc">Food science, nutrition, clothing, textiles, and consumer rights — practical learning in our specialist Consumer Studies kitchen facility.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.2 5 5.3.5-4 3.5 1.2 5.2L12 15.5l-4.7 2.7L8.5 13l-4-3.5 5.3-.5L12 4Z"/></svg></div>
+          <div class="subject-card-type">Creative Arts</div>
+          <div class="subject-card-name">Dramatic Arts</div>
+          <p class="subject-card-desc">Performance, directing, stagecraft, and dramatic analysis. A transformative subject that builds confidence, empathy, and communication skills.</p>
+        </div>
+        <div class="subject-card reveal">
+          <div class="subject-card-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4V5Z"/><path d="M9 19h6M12 15v4"/></svg></div>
+          <div class="subject-card-type">Technology</div>
+          <div class="subject-card-name">Computer Applications Technology</div>
+          <p class="subject-card-desc">Practical software skills and digital literacy using our state-of-the-art computer lab. The foundation for IT, data science, and digital media careers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALIST FACILITIES -->
+<section id="facilities-acad">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag reveal">Specialist Facilities</div>
+      <h2 class="section-title reveal">Spaces That <em>Inspire</em> Learning</h2>
+      <p class="section-subtitle reveal">Purpose-built facilities equip our learners with the hands-on experience they need to excel in their chosen subjects and future careers.</p>
+    </div>
+    <div class="facilities-grid">
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M10 4v5.5l-4.4 7.8A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.7-2.7L14 9.5V4"/><path d="M8 15h8"/></svg></div>
+        <div class="facility-name">Science Laboratories</div>
+        <p class="facility-desc">Fully equipped labs for Physical Sciences and Life Sciences experiments, supporting hands-on practical learning.</p>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H4V5Z"/><path d="M9 19h6M12 15v4"/></svg></div>
+        <div class="facility-name">Computer Laboratory</div>
+        <p class="facility-desc">Networked workstations for Computer Applications Technology, internet research, and digital skills development.</p>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M5 4v5c0 1.4.9 2.5 2 2.5S9 10.4 9 9V4M15 4v16M15 4c2.4 1.8 3.6 4.1 3.6 7H15"/></svg></div>
+        <div class="facility-name">Consumer Studies Kitchen</div>
+        <p class="facility-desc">A professional-standard teaching kitchen where learners develop food science, nutrition, and practical cooking skills.</p>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 0 0 0 16h1.5a1.8 1.8 0 0 0 0-3.6h-.7a1.5 1.5 0 0 1 0-3h1.7A5.1 5.1 0 0 0 19.6 8.3C18.2 5.7 15.3 4 12 4Z"/><circle cx="8.5" cy="10" r=".7"/><circle cx="11" cy="8" r=".7"/><circle cx="14" cy="8.5" r=".7"/></svg></div>
+        <div class="facility-name">Visual Arts Classroom</div>
+        <p class="facility-desc">A dedicated creative studio for drawing, painting, sculpting, and design work — inspiring the next generation of South African artists.</p>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-.7 5.3-.3 8 1.2 2.7-1.5 5.3-1.9 8-1.2v13.2c-2.7-.7-5.3-.3-8 1.2-2.7-1.5-5.3-1.9-8-1.2V5.5Z"/><path d="M12 6.7v13.2"/></svg></div>
+        <div class="facility-name">School Library</div>
+        <p class="facility-desc">A well-stocked resource centre supporting research, independent reading, and study skills across all grade levels.</p>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 19V9l6-4 6 4v10"/><path d="M9 19v-6h6v6"/></svg></div>
+        <div class="facility-name">Performance Space</div>
+        <p class="facility-desc">Multi-use hall for Dramatic Arts productions, assemblies, prize-givings, and community events.</p>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V8l7-4 7 4v12"/><path d="M8 20v-7h8v7M9 9h.1M12 9h.1M15 9h.1"/></svg></div>
+        <div class="facility-name">Modern Classrooms</div>
+        <p class="facility-desc">Bright, spacious learning environments across three floors of our main building, equipped for focused academic work.</p>
+      </div>
+      <div class="facility-card reveal">
+        <div class="facility-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M7 7c4 1.4 7 4.4 10 10M17 7c-3 5-6 7-10 10"/></svg></div>
+        <div class="facility-name">Sports Grounds</div>
+        <p class="facility-desc">Netball and sports courts supporting physical education and extracurricular sporting activities throughout the year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING APPROACH -->
+<section id="teaching">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag reveal">Our Approach</div>
+      <h2 class="section-title reveal">Teaching That Goes <em>Beyond</em> the Curriculum</h2>
+      <p class="section-subtitle reveal">Our educators are more than subject specialists — they are mentors, motivators, and community builders who invest in every learner's future.</p>
+    </div>
+    <div class="teaching-grid">
+      <div class="teaching-image reveal">
+        <img src="Dowerglen High School – Knowledge Enlightens_files/dowerglen-school.jpg" alt="Dowerglen High School campus" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+      </div>
+      <div>
+        <div class="value-list">
+          <div class="value-item reveal">
+            <div class="value-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.4-2.7 7.8-7 9.3-4.3-1.5-7-4.9-7-9.3V6l7-2.5Z"/><path d="m9.2 12 2 2 4-4.5"/></svg></div>
+            <div>
+              <div class="value-title">Targeted Academic Support</div>
+              <p class="value-text">Teachers identify at-risk learners early and provide intervention, extra classes, and one-on-one guidance to ensure no learner falls through the cracks.</p>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h8M9 3.5h6v3H9v-3Z"/><path d="M6 6h12v14H6V6Z"/><path d="M9 11h6M9 15h4"/></svg></div>
+            <div>
+              <div class="value-title">Continuous Assessment</div>
+              <p class="value-text">Regular tests, assignments, projects, and practicals ensure learners are consistently engaged, with timely feedback driving ongoing improvement.</p>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13.5 10.5 10l3.7 3.7c.7.7.7 1.8 0 2.5-.7.7-1.8.7-2.5 0l-1.1-1.1"/><path d="M4.5 12.5 8 9h3.5l1.2-1.2A3 3 0 0 1 17 8l2.5 2.5"/><path d="M6 16l2 2h4"/></svg></div>
+            <div>
+              <div class="value-title">Parent Partnership</div>
+              <p class="value-text">We believe parents are co-educators. Regular progress reports, parent-teacher evenings, and open communication keep families fully informed and involved.</p>
+            </div>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon"><svg class="school-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 2.2 5 5.3.5-4 3.5 1.2 5.2L12 15.5l-4.7 2.7L8.5 13l-4-3.5 5.3-.5L12 4Z"/></svg></div>
+            <div>
+              <div class="value-title">Matric Preparation</div>
+              <p class="value-text">Grade 12 learners receive intensive preparation through past paper sessions, subject camps, and exam technique workshops — setting them up for NSC success.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <div>
+        <div class="section-tag" style="color:var(--red-bright);">Join Us</div>
+        <h2 class="section-title" style="color:var(--white);margin-bottom:12px;">Ready to be Part of the <em style="color:var(--red-bright);">Dowerglen</em> Family?</h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,0.65);">Applications for the 2025 academic year are open. Start your journey with Dowerglen High School today.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="admissions.html" class="btn-primary">Apply Now →</a>
+        <a href="contact.html" class="btn-outline">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" src="./Dowerglen High School – Knowledge Enlightens_files/dowerglen-crest.png" width="56" height="56" alt="" loading="lazy">
+          <div>
+            <div class="footer-brand-name">Dowerglen High School</div>
+            <div class="footer-motto">Knowledge Enlightens</div>
+            <p class="footer-tagline">A proudly South African public high school dedicated to academic excellence, character, and community — serving Edenvale since 1956.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="sport-culture.html">Sport &amp; Culture</a></li>
+          <li><a href="admissions.html">Admissions</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Information</div>
+        <ul class="footer-links">
+          <li><a href="admissions.html">How to Apply</a></li>
+          <li><a href="admissions.html#fees">School Fees</a></li>
+          <li><a href="admissions.html#faq">FAQs</a></li>
+          <li><a href="http://localhost:5173">Student Portal</a></li>
+          <li><a href="contact.html">Book a Visit</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Connect</div>
+        <ul class="footer-links">
+          <li><a href="http://facebook.com/profile.php?id=100063476374175" target="_blank">Facebook</a></li>
+          <li><a href="http://www.instagram.com/dowerglenhigh/" target="_blank">Instagram</a></li>
+          <li><a href="http://dowerglenhigh.co.za/" target="_blank">Official Website</a></li>
+          <li><a href="https://www.gdeadmissions.gov.za/" target="_blank">GDE Admissions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Dowerglen High School · Edenvale, Gauteng, South Africa</div>
+      <div>Part of the <a href="#">Ekurhuleni North Education District</a> · <a href="http://dowerglenhigh.co.za/">dowerglenhigh.co.za</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('mobileNav').classList.toggle('open'); }
+  function closeMenu() { document.getElementById('mobileNav').classList.remove('open'); }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const siblings = Array.from(entry.target.parentElement.children);
+        entry.target.style.transitionDelay = `${(siblings.indexOf(entry.target) % 4) * 0.08}s`;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Bar animation
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  const mc = document.querySelector('.matric-card');
+  if (mc) barObserver.observe(mc);
+
+  // Counter animation
+  function animateCounter(el, target, duration) {
+    let start = 0;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      el.textContent = Math.floor(progress * target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counters = entry.target.querySelectorAll('.counter');
+        counters.forEach(c => animateCounter(c, parseInt(c.dataset.target), 1600));
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  const ss = document.getElementById('stats-strip');
+  if (ss) counterObserver.observe(ss);
+
+  const ns = document.getElementById('navSearchBtn');
+  if (ns) {
+    ns.addEventListener('click', () => {
+      const q = prompt('Search (demo): enter a keyword, or Cancel.');
+      if (q && q.trim()) window.open('https://www.google.com/search?q=' + encodeURIComponent(q.trim() + ' Dowerglen High School Edenvale'), '_blank', 'noopener');
+    });
+  }
+
+  // Tabs
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+    document.querySelectorAll('#tab-' + tabId + ' .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+  }
+
+  // Sticky nav
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.style.boxShadow = window.scrollY > 60 ? '0 4px 24px rgba(0,0,0,0.25)' : 'none';
+  });
+</script>
+</body>
+</html>

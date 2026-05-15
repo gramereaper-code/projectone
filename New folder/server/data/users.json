@@ -1,0 +1,20 @@
+[
+  {
+    "id": "admin-1",
+    "name": "Portal Admin",
+    "email": "admin@dowerglen.edu",
+    "password": "$2b$10$aEavy5rYWdxcO6olFFjSqu0eqQPcHG2YkpL3p1.RsdVlL/NWmCzG.",
+    "grade": "Staff",
+    "role": "admin",
+    "createdAt": "2026-05-15T00:00:00.000Z"
+  },
+  {
+    "id": "1778818722797",
+    "name": "Tshepang Phomane",
+    "email": "tshepangphomane66@gmail.com",
+    "password": "$2b$10$OgXgrp.QWmXmpPmIk4CtMu9S7IoaIykyZu8QdgHTpGAq96Rj7TVSC",
+    "grade": "Grade 11",
+    "role": "student",
+    "createdAt": "2026-05-15T04:18:42.797Z"
+  }
+]

@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1f3d">
+<title>My Dashboard | Dowerglen High</title>
+<link rel="icon" type="image/png" href="green-s-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1f3d;
+    --red: #b91c1c;
+    --red-bright: #dc2626;
+    --cream: #f4f7fb;
+    --white: #ffffff;
+    --slate: #475569;
+    --border: #e2e8f0;
+    --radius-lg: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Montserrat", sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+  h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; }
+  .top-bar {
+    background: var(--navy);
+    color: var(--white);
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 3px solid var(--red);
+  }
+  .top-bar a { color: var(--red-bright); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .top-bar a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 5% 64px; }
+  .welcome {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    margin-bottom: 8px;
+  }
+  .welcome span { color: var(--red); font-style: italic; }
+  .sub { color: var(--slate); margin-bottom: 36px; font-size: 15px; }
+  .grid { display: grid; gap: 28px; }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: 0 4px 24px rgba(10, 31, 61, 0.08);
+  }
+  .card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--red);
+    display: inline-block;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--navy); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .muted { color: var(--slate); font-size: 14px; }
+  #err {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 24px;
+    display: none;
+  }
+  #err.show { display: block; }
+</style>
+<style id="school-icon-system">
+  .school-icon {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    color: #b91c1c;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+  }
+  .school-icon--small { width: 20px; height: 20px; stroke-width: 1.9; }
+  .school-icon--tiny { width: 18px; height: 18px; stroke-width: 2.2; }
+  .why-icon,
+  .life-icon,
+  .facility-icon,
+  .parent-card-icon,
+  .contact-icon,
+  .subject-card-icon,
+  .activity-visual,
+  .timeline-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .facility-card .school-icon,
+  .activity-visual .school-icon {
+    color: #f87171;
+    opacity: 0.9;
+  }
+  .doc-chip span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    color: #b91c1c;
+  }
+  .doc-chip .school-icon { color: #b91c1c; }
+  .phase-label .school-icon,
+  .social-btn .school-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    color: currentColor;
+  }
+  .faq-arrow .school-icon {
+    color: #b91c1c;
+  }
+  .timeline-dot .school-icon {
+    width: 18px;
+    height: 18px;
+    color: #b91c1c;
+  }
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <strong>Dowerglen High · Student Portal</strong>
+    <nav>
+      <a href="http://localhost:5173" id="logoutLink">Log out</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div id="err" role="alert"></div>
+    <h1 class="welcome" id="welcomeLine">Welcome</h1>
+    <p class="sub" id="learnerLine"></p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="ttitle">
+        <h2 id="ttitle">Timetable (mock)</h2>
+        <p class="muted" style="margin-bottom:14px;">Sample Grade 11 week — replace with live data from your MIS later.</p>
+        <table>
+          <thead>
+            <tr><th>Day</th><th>Period 1</th><th>Period 2</th><th>Period 3</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Monday</td><td>Mathematics</td><td>English HL</td><td>Life Sciences</td></tr>
+            <tr><td>Tuesday</td><td>Physical Sciences</td><td>Mathematics</td><td>LO</td></tr>
+            <tr><td>Wednesday</td><td>English HL</td><td>Accounting</td><td>Sport</td></tr>
+            <tr><td>Thursday</td><td>Life Sciences</td><td>Mathematics</td><td>Arts electives</td></tr>
+            <tr><td>Friday</td><td>English HL</td><td>Tests / assembly</td><td>Club period</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="mtitle">
+        <h2 id="mtitle">Assessment marks</h2>
+        <p class="muted" style="margin-bottom:14px;">Loaded from your SQLite user record.</p>
+        <table id="marksTable">
+          <thead>
+            <tr><th>Subject</th><th>Latest %</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+<script>
+(function () {
+  const TOKEN_KEY = "portal_token";
+  const REMEMBER_KEY = "portal_remember";
+
+  function portalApiOrigin() {
+    if (window.location.protocol === "file:") {
+      return "http://localhost:3000";
+    }
+    var h = window.location.hostname;
+    var p = window.location.port;
+    if ((h === "localhost" || h === "127.0.0.1") && p === "3000") {
+      return window.location.origin;
+    }
+    if (h === "localhost" || h === "127.0.0.1") {
+      return "http://localhost:3000";
+    }
+    return window.location.origin;
+  }
+  function apiOrigin() {
+    return portalApiOrigin();
+  }
+
+  function getStoredToken() {
+    if (localStorage.getItem(REMEMBER_KEY) === "1" && localStorage.getItem(TOKEN_KEY)) {
+      return localStorage.getItem(TOKEN_KEY);
+    }
+    return sessionStorage.getItem(TOKEN_KEY);
+  }
+
+  function showError(msg) {
+    const el = document.getElementById("err");
+    el.textContent = msg;
+    el.classList.add("show");
+  }
+
+  function logout() {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(REMEMBER_KEY);
+    localStorage.removeItem("portal_last_learner");
+    sessionStorage.removeItem(TOKEN_KEY);
+    window.location.href = "http://localhost:5173";
+  }
+
+  document.getElementById("logoutLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    logout();
+  });
+
+  const token = getStoredToken();
+  if (!token) {
+    showError("You are not signed in. Redirecting...");
+    setTimeout(function () {
+      window.location.href = "http://localhost:5173";
+    }, 1200);
+    return;
+  }
+
+  fetch(apiOrigin() + "/api/me", {
+    headers: { Authorization: "Bearer " + token },
+    mode: "cors",
+  })
+    .then(function (r) {
+      return r.json().then(function (data) {
+        return { ok: r.ok, status: r.status, data: data };
+      });
+    })
+    .then(function (res) {
+      if (res.status === 401) {
+        logout();
+        return;
+      }
+      var data = res.data;
+      if (!data || !data.ok) {
+        showError((data && data.error) || "Could not load profile.");
+        return;
+      }
+      document.getElementById("welcomeLine").innerHTML =
+        'Welcome, <span>' + escapeHtml(data.full_name) + "</span>";
+      document.getElementById("learnerLine").textContent =
+        "Learner number: " + data.learner_number;
+
+      var tbody = document.querySelector("#marksTable tbody");
+      tbody.innerHTML = "";
+      (data.marks || []).forEach(function (row) {
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td>" +
+          escapeHtml(row.subject || "—") +
+          "</td><td>" +
+          escapeHtml(String(row.percent != null ? row.percent : "—")) +
+          "</td>";
+        tbody.appendChild(tr);
+      });
+      if (!data.marks || data.marks.length === 0) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = "<td colspan=\"2\">No marks stored yet.</td>";
+        tbody.appendChild(tr);
+      }
+    })
+    .catch(function () {
+      showError("Network error — is the server running on http://localhost:3000 ?");
+    });
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+})();
+</script>
+</body>
+</html>
