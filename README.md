@@ -1,2 +1,0 @@
-# projectone
-Dowerglen High
